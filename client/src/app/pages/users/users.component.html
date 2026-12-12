@@ -1,0 +1,15 @@
+<h1>Users</h1>
+
+@if (loading) {
+  <p class="info">Loading users...</p>
+} @else if (error) {
+  <p class="info error">{{ error }}</p>
+} @else {
+  <app-user-list
+    [users]="users"
+    [selectedId]="selectedUser?.id"
+    (userSelected)="onUserSelected($event)"
+  ></app-user-list>
+
+  <app-user-details [user]="selectedUser"></app-user-details>
+}

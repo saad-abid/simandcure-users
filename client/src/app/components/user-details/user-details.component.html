@@ -1,0 +1,28 @@
+@if (user) {
+  <div class="card">
+    <div class="header">
+      <span class="avatar">{{ user.firstname[0] }}{{ user.lastname[0] }}</span>
+      <div>
+        <h2>{{ user.firstname }} {{ user.lastname }}</h2>
+        <small>User #{{ user.id }} · {{ user.gender }}</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <h3>Contact</h3>
+        <p><span>Email</span>{{ user.email }}</p>
+        <p><span>Phone</span>{{ user.phone }}</p>
+        <p><span>Cell</span>{{ user.cell }}</p>
+      </div>
+      <div>
+        <h3>Address</h3>
+        <p><span>Street</span>{{ user.address.street }}</p>
+        <p><span>City</span>{{ user.address.city }}</p>
+        <p><span>Country</span>{{ user.address.country }}</p>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="card empty">No user selected yet.</div>
+}

@@ -1,0 +1,16 @@
+<div class="card list">
+  <p class="count">{{ users.length }} users · click one to see the details</p>
+
+  <ul>
+    @for (user of users; track user.id) {
+      <li [class.selected]="user.id === selectedId" (click)="selectUser(user)">
+        <span class="avatar">{{ user.firstname[0] }}{{ user.lastname[0] }}</span>
+        <div class="name">
+          <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+          <small>{{ user.email }}</small>
+        </div>
+        <span class="country">{{ user.address.country }}</span>
+      </li>
+    }
+  </ul>
+</div>
